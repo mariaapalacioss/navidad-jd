@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" fill="none">
+  <defs>
+    <filter id="caneShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#795F53" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#caneShadow)">
+    <path d="M42 52 C42 26, 80 26, 80 52 L80 138" stroke="#FFFDF8" stroke-width="20" stroke-linecap="round"/>
+    <path d="M42 52 C42 26, 80 26, 80 52 L80 138" stroke="#AD3B49" stroke-width="20" stroke-linecap="round" stroke-dasharray="10 14"/>
+    <path d="M42 52 C42 26, 80 26, 80 52 L80 138" stroke="#795F53" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  </g>
+</svg>

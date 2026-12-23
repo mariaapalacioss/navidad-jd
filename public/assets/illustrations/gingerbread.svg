@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" fill="none">
+  <defs>
+    <radialGradient id="ginger" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#D79E68"/>
+      <stop offset="100%" stop-color="#A86E3B"/>
+    </radialGradient>
+    <filter id="gShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#795F53" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#gShadow)">
+    <!-- Cabeza -->
+    <circle cx="70" cy="40" r="24" fill="url(#ginger)" stroke="#8A572B" stroke-width="2"/>
+    <!-- Cuerpo y brazos -->
+    <path d="M24 72 C24 62, 42 62, 52 66 L52 64 L88 64 L88 66 C98 62, 116 62, 116 72 C116 82, 100 84, 90 84 L94 114 C104 128, 102 146, 90 146 C80 146, 75 130, 70 120 C65 130, 60 146, 50 146 C38 146, 36 128, 46 114 L50 84 C40 84, 24 82, 24 72 Z" fill="url(#ginger)" stroke="#8A572B" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Ojos y sonrisa de glaseado -->
+    <circle cx="62" cy="36" r="2.8" fill="#FFFDF8"/>
+    <circle cx="78" cy="36" r="2.8" fill="#FFFDF8"/>
+    <path d="M61 46 C65 52, 75 52, 79 46" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Bufanda roja -->
+    <path d="M51 60 C60 66, 80 66, 89 60 C89 67, 81 71, 70 71 C59 71, 51 67, 51 60 Z" fill="#AD3B49"/>
+    <path d="M77 67 L84 86 L76 88 L71 69 Z" fill="#8C2936"/>
+    <!-- Botones -->
+    <circle cx="70" cy="88" r="3.2" fill="#FFFDF8"/>
+    <circle cx="70" cy="102" r="3.2" fill="#FFFDF8"/>
+    <!-- Glaseado muñecas y pies -->
+    <path d="M31 69 C33 74, 33 78, 31 80" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M109 69 C107 74, 107 78, 109 80" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M44 136 C48 134, 52 134, 56 136" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M84 136 C88 134, 92 134, 96 136" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <defs>
+    <linearGradient id="envPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2E5CF"/>
+    </linearGradient>
+    <radialGradient id="sealRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#CC5563"/>
+      <stop offset="65%" stop-color="#AD3B49"/>
+      <stop offset="100%" stop-color="#7E2430"/>
+    </radialGradient>
+    <filter id="envShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#795F53" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#envShadow)">
+    <!-- Cuerpo del sobre -->
+    <rect x="18" y="34" width="124" height="82" rx="10" fill="url(#envPaper)" stroke="#C9A882" stroke-width="2"/>
+    <!-- Pliegues inferiores -->
+    <path d="M20 113 L68 74 M140 113 L92 74" stroke="#D9B68F" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Solapa superior -->
+    <path d="M20 38 L80 84 L140 38" fill="#FAF0DF" stroke="#C9A882" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Sello de lacre -->
+    <circle cx="80" cy="82" r="17" fill="url(#sealRed)"/>
+    <circle cx="80" cy="82" r="13.5" fill="none" stroke="#F4D3D6" stroke-width="1" opacity="0.5"/>
+    <!-- Corazón en relieve -->
+    <path d="M73 80 C73 76.8, 77.2 75.5, 80 78.8 C82.8 75.5, 87 76.8, 87 80 C87 84.5, 80 89, 80 89 C80 89, 73 84.5, 73 80 Z" fill="#FBF5E9" opacity="0.92"/>
+  </g>
+</svg>

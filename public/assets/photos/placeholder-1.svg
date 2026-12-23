@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F4E9D5"/>
+  <rect x="18" y="18" width="364" height="364" rx="8" fill="#FBF5E9" stroke="#D9B68F" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="200" cy="165" r="46" fill="#EAC8C7" opacity="0.55"/>
+  <path d="M180 162 C180 152, 192 148, 200 158 C208 148, 220 152, 220 162 C220 176, 200 190, 200 190 C200 190, 180 176, 180 162 Z" fill="#AD3B49" opacity="0.8"/>
+  <text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#795F53">Foto 1 — Placeholder</text>
+  <text x="200" y="282" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#977D70">Reemplaza en /public/assets/photos/</text>
+</svg>

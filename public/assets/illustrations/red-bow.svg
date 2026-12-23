@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <defs>
+    <radialGradient id="bowRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#D4606D"/>
+      <stop offset="55%" stop-color="#AD3B49"/>
+      <stop offset="100%" stop-color="#7F2430"/>
+    </radialGradient>
+    <linearGradient id="ribbonTail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C44C5A"/>
+      <stop offset="100%" stop-color="#8C2936"/>
+    </linearGradient>
+    <filter id="softPaper" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#795F53" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#softPaper)">
+    <!-- Cola izquierda -->
+    <path d="M76 58 C65 82, 52 104, 42 126 C49 121, 56 118, 63 123 C67 104, 73 84, 80 62 Z" fill="url(#ribbonTail)"/>
+    <!-- Cola derecha -->
+    <path d="M84 58 C95 80, 108 103, 118 124 C111 119, 104 117, 97 122 C93 103, 87 83, 80 62 Z" fill="url(#ribbonTail)"/>
+    <!-- Lazo izquierdo -->
+    <path d="M77 54 C54 22, 16 24, 18 52 C20 75, 52 72, 76 58 Z" fill="url(#bowRed)"/>
+    <path d="M74 54 C55 34, 30 36, 30 51 C30 62, 54 61, 74 56 Z" fill="#8C2936" opacity="0.32"/>
+    <path d="M68 46 C52 30, 28 33, 25 46" stroke="#F7D6D9" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+    <!-- Lazo derecho -->
+    <path d="M83 54 C106 22, 144 24, 142 52 C140 75, 108 72, 84 58 Z" fill="url(#bowRed)"/>
+    <path d="M86 54 C105 34, 130 36, 130 51 C130 62, 106 61, 86 56 Z" fill="#8C2936" opacity="0.32"/>
+    <path d="M92 46 C108 30, 132 33, 135 46" stroke="#F7D6D9" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+    <!-- Nudo central -->
+    <rect x="70" y="45" width="20" height="22" rx="9" fill="url(#bowRed)" stroke="#7F2430" stroke-width="1"/>
+    <path d="M75 50 C78 48, 82 48, 85 50" stroke="#F7D6D9" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  </g>
+</svg>
