@@ -1,14 +1,26 @@
 import { CHRISTMAS_CONFIG, type StopData } from '../data/christmas';
+import type { WalkingNavigationTarget } from '../data/mapDestinations';
 
-/** Abre Google Maps en modo a pie hacia un destino. */
-export function googleMapsDirectionsTo(
-  coordinates: { lat: number; lng: number },
-  placeLabel?: string
+const DIRECTIONS_BASE = 'https://www.google.com/maps/dir/?';
+
+/** URL universal de Google Maps: origen = ubicación actual del usuario. */
+export function buildWalkingDirectionsUrl(
+  target: WalkingNavigationTarget
 ): string {
-  if (placeLabel) {
-    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeLabel)}&travelmode=walking`;
+  const params = new URLSearchParams();
+  params.set('api', '1');
+  params.set('travelmode', 'walking');
+  params.set('destination', target.destination);
+
+  if (target.destinationPlaceId) {
+    params.set('destination_place_id', target.destinationPlaceId);
   }
-  return `https://www.google.com/maps/dir/?api=1&destination=${coordinates.lat},${coordinates.lng}&travelmode=walking`;
+
+  if (target.waypoints?.length) {
+    params.set('waypoints', target.waypoints.join('|'));
+  }
+
+  return `${DIRECTIONS_BASE}${params.toString()}`;
 }
 
 export function getNextStop(current: StopData): StopData | undefined {
@@ -17,4 +29,24 @@ export function getNextStop(current: StopData): StopData | undefined {
     return undefined;
   }
   return CHRISTMAS_CONFIG.stops[index + 1];
+}
+
+export function getNextStopDirectionsUrl(
+  current: StopData
+): string | undefined {
+  const next = getNextStop(current);
+  if (!next) {
+    return undefined;
+  }
+  return buildWalkingDirectionsUrl(next.navigation);
+}
+
+export function getArriveHereDirectionsUrl(stop: StopData): string {
+  return buildWalkingDirectionsUrl(stop.navigation);
+}
+
+/** Parada 0 / bienvenida → primera parada del recorrido. */
+export function getFirstStopDirectionsUrl(): string {
+  const first = CHRISTMAS_CONFIG.stops[0];
+  return buildWalkingDirectionsUrl(first.navigation);
 }

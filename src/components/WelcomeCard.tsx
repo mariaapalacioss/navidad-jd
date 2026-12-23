@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ExternalLink, MapPin } from 'lucide-react';
 import { CHRISTMAS_CONFIG } from '../data/christmas';
+import { getFirstStopDirectionsUrl } from '../utils/maps';
 
 interface WelcomeCardProps {
   onOpenGift: () => void;
@@ -111,8 +113,17 @@ export function WelcomeCard({ onOpenGift }: WelcomeCardProps) {
           {CHRISTMAS_CONFIG.welcome.message}
         </p>
 
-        {/* Botón principal */}
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <a
+            href={getFirstStopDirectionsUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#AD3B49] underline underline-offset-4"
+          >
+            <MapPin className="h-4 w-4" />
+            Cómo llegar a La Campana
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
           <motion.button
             type="button"
             onClick={handleOpen}

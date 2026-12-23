@@ -4,6 +4,7 @@ import { Download, ExternalLink, MapPin, X } from 'lucide-react';
 import type { FinalGift, StopData } from '../../data/christmas';
 import { useSpotifySong } from '../../hooks/useSpotifySong';
 import { saveImage } from '../../utils/saveImage';
+import { getArriveHereDirectionsUrl } from '../../utils/maps';
 import { LetterPaper } from '../LetterPaper';
 import { GiftTicket } from './GiftTicket';
 import { GoldenSparkles } from './GoldenSparkles';
@@ -188,7 +189,7 @@ export function FinalReveal({ stop, gift, onComplete, onClose }: FinalRevealProp
               Seguir leyendo
             </button>
             <a
-              href={stop.googleMapsUrl}
+              href={getArriveHereDirectionsUrl(stop)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[#AD3B49] underline underline-offset-4"

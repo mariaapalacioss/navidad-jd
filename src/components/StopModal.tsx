@@ -18,11 +18,13 @@ import { FutureStarsStop } from './stops/FutureStarsStop';
 import { FinalReveal } from './final/FinalReveal';
 import { StopPrelude } from './StopPrelude';
 import { WelcomeMemoriesStop } from './stops/WelcomeMemoriesStop';
-import { googleMapsDirectionsTo } from '../utils/maps';
+import {
+  getArriveHereDirectionsUrl,
+  getNextStopDirectionsUrl,
+} from '../utils/maps';
 
 interface StopModalProps {
   stop: StopData;
-  nextStop: StopData | null;
   isUnlocked: boolean;
   isCompleted: boolean;
   homeMode: boolean;
@@ -37,7 +39,6 @@ interface StopModalProps {
 
 export function StopModal({
   stop,
-  nextStop,
   isUnlocked,
   isCompleted,
   homeMode,
@@ -68,13 +69,8 @@ export function StopModal({
   const canViewSurprise = homeMode || isUnlocked || isWithinRadius;
   const radius = CHRISTMAS_CONFIG.unlockOptions.unlockRadiusMeters;
 
-  const nextDirectionsUrl = nextStop
-    ? googleMapsDirectionsTo(nextStop.coordinates, nextStop.placeName)
-    : null;
-  const arriveHereUrl = googleMapsDirectionsTo(
-    stop.coordinates,
-    stop.placeName
-  );
+  const nextDirectionsUrl = getNextStopDirectionsUrl(stop);
+  const arriveHereUrl = getArriveHereDirectionsUrl(stop);
 
   const renderStopExperience = () => {
     switch (stop.interactionType) {
@@ -200,12 +196,12 @@ export function StopModal({
                 </a>
               ) : (
                 <a
-                  href={stop.googleMapsUrl}
+                  href={arriveHereUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#FBF5E9] px-3 py-1 font-medium text-[#AD3B49] ring-1 ring-[#AD3B49]/30 transition-colors hover:bg-[#EAC8C7]/35"
                 >
-                  <span>Ver en Maps</span>
+                  <span>Cómo llegar aquí</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}

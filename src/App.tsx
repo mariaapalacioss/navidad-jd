@@ -16,7 +16,6 @@ import { DepartureScreen } from './components/DepartureScreen';
 import { JourneyFarewell } from './components/JourneyFarewell';
 import { SevillaMap } from './components/SevillaMap';
 import { StopModal } from './components/StopModal';
-import { getNextStop } from './utils/maps';
 
 export function App() {
   const {
@@ -82,8 +81,6 @@ export function App() {
     allStopsCompleted &&
     !progress.hasClosedFarewell &&
     progress.hasStartedJourney;
-
-  const selectedNextStop = selectedStop ? getNextStop(selectedStop) ?? null : null;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -284,7 +281,6 @@ export function App() {
               {selectedStop && (
                 <StopModal
                   stop={selectedStop}
-                  nextStop={selectedNextStop}
                   isUnlocked={progress.unlockedStopIds.includes(selectedStop.id)}
                   isCompleted={progress.completedStopIds.includes(selectedStop.id)}
                   homeMode={progress.homeMode}

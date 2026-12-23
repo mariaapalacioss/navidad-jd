@@ -10,8 +10,11 @@ import {
   STOP_PRELUDES,
 } from './storyContent';
 import type { StopPreludeContent } from './storyContent';
+import { STOP_COORDINATES, WALKING_NAV } from './mapDestinations';
+import type { WalkingNavigationTarget } from './mapDestinations';
 
 export type { StopPreludeContent };
+export type { WalkingNavigationTarget };
 
 export type StopInteractionType =
   | 'welcome-memories'
@@ -110,7 +113,7 @@ export interface StopData {
     lat: number;
     lng: number;
   };
-  googleMapsUrl: string;
+  navigation: WalkingNavigationTarget;
   interactionType: StopInteractionType;
   introNote: string;
   /** Historia + mini carta antes de la sorpresa */
@@ -221,7 +224,7 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
       'Ve hasta La Campana y empieza sobre las 17:30; así llegas a Chök a tiempo para recoger tu sorpresa (18:00–18:30).',
     suggestedStartTime: '17:30',
     walkingDistanceKm: '2,2',
-    firstStopLabel: 'Primera parada: La Campana y calle Sierpes',
+    firstStopLabel: 'Primera parada: Confitería La Campana (Calle Sierpes 1-3)',
     ctaLabel: 'Empezar a caminar',
   },
 
@@ -231,13 +234,12 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
       'Gracias por caminar conmigo esta noche, por cada foto, cada carta y cada paso. Cuando quieras volver a casa, abre Maps y cierra este regalo con un poquito de paz en el corazón.',
     signature: 'Te amo, tu María Ángel.',
     homeCtaLabel: 'Cómo llegar a casa',
-    homeDirectionsUrl:
-      'https://www.google.com/maps/dir/?api=1&travelmode=driving',
+    homeDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&travelmode=walking',
     closeCtaLabel: 'Cerrar nuestra cita navideña',
   },
 
   walkingRoute: [
-    { lat: 37.38965, lng: -5.99475 },
+    { lat: STOP_COORDINATES.laCampana.lat, lng: STOP_COORDINATES.laCampana.lng },
     { lat: 37.38985, lng: -5.99435 },
     { lat: 37.39005, lng: -5.99405 },
     { lat: 37.39016, lng: -5.99397 },
@@ -273,18 +275,14 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
     {
       id: 'la-campana-sierpes',
       order: 1,
-      placeName: 'La Campana y calle Sierpes',
-      address: 'La Campana y Calle Sierpes, Casco Antiguo, 41001 Sevilla',
+      placeName: 'Confitería La Campana',
+      address: 'Calle Sierpes 1-3, Sevilla, España',
       title: 'Bienvenida y recuerdos de nosotros',
       subtitle: 'Capítulo I · Donde empieza nuestra cita',
       illustration: '/assets/illustrations/vintage-camera.svg',
       illustrationAlt: 'Cámara vintage ilustrada',
-      coordinates: {
-        lat: 37.38965,
-        lng: -5.99475,
-      },
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=La+Campana+Sevilla',
+      coordinates: STOP_COORDINATES.laCampana,
+      navigation: WALKING_NAV.laCampana,
       interactionType: 'welcome-memories',
       introNote: 'Toca cada fotografía para revelarla y leer lo que guardo en cada una.',
       prelude: STOP_PRELUDES['la-campana-sierpes'],
@@ -300,24 +298,20 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
       id: 'chok-sagasta',
       order: 2,
       placeName: 'Chök Sagasta',
-      address: 'Calle Sagasta, 20, Casco Antiguo, 41001 Sevilla',
+      address: 'Calle Sagasta 20, Sevilla, España',
       title: 'Algo dulce para mi amor',
       subtitle: 'Capítulo II · Tu sorpresa dulce en Chök',
       illustration: '/assets/illustrations/cheesecake.svg',
       illustrationAlt: 'Dulce en acuarela',
-      coordinates: {
-        lat: 37.390155,
-        lng: -5.993968,
-      },
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Chok+Sagasta+20+Sevilla',
+      coordinates: STOP_COORDINATES.chokSagasta,
+      navigation: WALKING_NAV.chokSagasta,
       interactionType: 'cake-box',
       introNote:
         'Tu sorpresa en Chök ya está lista de mi parte. Aquí te cuento cómo recogerla en Sagasta.',
       prelude: STOP_PRELUDES['chok-sagasta'],
       pickup: {
         shopName: 'Chök Gluten Free',
-        address: 'Calle Sagasta, 20, 41001 Sevilla',
+        address: 'Calle Sagasta 20, Sevilla, España',
         orderDate: 'Jueves, 24 de diciembre de 2026',
         fulfillmentMode: 'uber-eats',
         fulfillmentSummary:
@@ -335,17 +329,13 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
       id: 'plaza-del-salvador',
       order: 3,
       placeName: 'Plaza del Salvador',
-      address: 'Plaza del Salvador, Casco Antiguo, 41004 Sevilla',
+      address: 'Plaza del Salvador, Sevilla, España',
       title: 'Una Navidad contigo, a mi manera',
       subtitle: 'Capítulo III · Carta de amor',
       illustration: '/assets/illustrations/red-bow.svg',
       illustrationAlt: 'Lazo rojo en acuarela',
-      coordinates: {
-        lat: 37.390022,
-        lng: -5.993103,
-      },
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=37.390022,-5.993103',
+      coordinates: STOP_COORDINATES.plazaDelSalvador,
+      navigation: WALKING_NAV.plazaDelSalvador,
       interactionType: 'envelope-letter',
       introNote:
         'Mira las luces de la plaza y abre este sobre cuando llegues.',
@@ -356,17 +346,13 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
       id: 'plaza-de-san-francisco',
       order: 4,
       placeName: 'Plaza de San Francisco',
-      address: 'Plaza de San Francisco, Casco Antiguo, 41001 Sevilla',
+      address: 'Plaza de San Francisco, Sevilla, España',
       title: 'Por si algún día se te olvida lo mucho que te admiro',
       subtitle: 'Capítulo IV · Carta de admiración',
       illustration: '/assets/illustrations/heart-envelope.svg',
       illustrationAlt: 'Sobre con sello de corazón',
-      coordinates: {
-        lat: 37.388529,
-        lng: -5.994063,
-      },
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=37.388529,-5.994063',
+      coordinates: STOP_COORDINATES.plazaDeSanFrancisco,
+      navigation: WALKING_NAV.plazaDeSanFrancisco,
       interactionType: 'unfold-letter',
       introNote:
         'Busca un rincón tranquilo en la plaza, respira hondo y rompe el sello para leer despacio.',
@@ -376,18 +362,14 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
     {
       id: 'avenida-de-la-constitucion',
       order: 5,
-      placeName: 'Avenida de la Constitución y la Giralda',
-      address: 'Avenida de la Constitución y la Giralda, Casco Antiguo, 41004 Sevilla',
+      placeName: 'La Giralda',
+      address: 'Plaza Virgen de los Reyes, Sevilla, España (vía Avenida de la Constitución)',
       title: 'Cuatro cosas que sueño contigo',
       subtitle: 'Capítulo V · Nuestros cuatro sueños',
       illustration: '/assets/illustrations/christmas-star.svg',
       illustrationAlt: 'Estrella navideña ilustrada',
-      coordinates: {
-        lat: 37.386207,
-        lng: -5.992556,
-      },
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Giralda+Sevilla',
+      coordinates: STOP_COORDINATES.giralda,
+      navigation: WALKING_NAV.giraldaPorConstitucion,
       interactionType: 'future-stars',
       introNote: 'Toca cada estrella para descubrir un deseo que guardo para nosotros.',
       prelude: STOP_PRELUDES['avenida-de-la-constitucion'],
@@ -397,18 +379,14 @@ export const CHRISTMAS_CONFIG: ChristmasExperienceConfig = {
     {
       id: 'puente-de-triana',
       order: 6,
-      placeName: 'Puente de Triana',
-      address: 'Puente de Isabel II, 41001 Sevilla',
+      placeName: 'Puente de Isabel II (Puente de Triana)',
+      address: 'Puente de Isabel II, Sevilla, España',
       title: 'Si pudiera estar ahí contigo…',
       subtitle: 'Capítulo VI · Todo lo que significas y lo que soñamos',
       illustration: '/assets/illustrations/gift-box.svg',
       illustrationAlt: 'Regalo con lazo rojo',
-      coordinates: {
-        lat: 37.386278,
-        lng: -6.002431,
-      },
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=37.386278,-6.002431',
+      coordinates: STOP_COORDINATES.puenteDeTriana,
+      navigation: WALKING_NAV.puenteDeTriana,
       interactionType: 'final-gift',
       introNote:
         'Has llegado al Puente de Triana. Lee esta carta hasta el final; todavía queda una sorpresita.',

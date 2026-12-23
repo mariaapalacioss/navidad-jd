@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Clock, Footprints } from 'lucide-react';
+import { Clock, ExternalLink, Footprints, MapPin } from 'lucide-react';
 import { CHRISTMAS_CONFIG } from '../data/christmas';
+import { getFirstStopDirectionsUrl } from '../utils/maps';
 
 interface DepartureScreenProps {
   onBeginJourney: () => void;
@@ -74,7 +75,17 @@ export function DepartureScreen({ onBeginJourney }: DepartureScreenProps) {
           </p>
         </motion.div>
 
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <a
+            href={getFirstStopDirectionsUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#AD3B49]/45 bg-[#FFFDF8] px-6 font-serif-vintage text-base font-semibold text-[#AD3B49] transition-colors hover:bg-[#EAC8C7]/30"
+          >
+            <MapPin className="h-4 w-4" />
+            Cómo llegar a La Campana
+            <ExternalLink className="h-4 w-4 opacity-70" />
+          </a>
           <motion.button
             type="button"
             onClick={onBeginJourney}
