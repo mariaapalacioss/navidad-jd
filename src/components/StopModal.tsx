@@ -18,10 +18,7 @@ import { FutureStarsStop } from './stops/FutureStarsStop';
 import { FinalReveal } from './final/FinalReveal';
 import { StopPrelude } from './StopPrelude';
 import { WelcomeMemoriesStop } from './stops/WelcomeMemoriesStop';
-import {
-  getArriveHereDirectionsUrl,
-  getNextStopDirectionsUrl,
-} from '../utils/maps';
+import { getArriveHereDirectionsUrl } from '../utils/maps';
 
 interface StopModalProps {
   stop: StopData;
@@ -69,7 +66,6 @@ export function StopModal({
   const canViewSurprise = homeMode || isUnlocked || isWithinRadius;
   const radius = CHRISTMAS_CONFIG.unlockOptions.unlockRadiusMeters;
 
-  const nextDirectionsUrl = getNextStopDirectionsUrl(stop);
   const arriveHereUrl = getArriveHereDirectionsUrl(stop);
 
   const renderStopExperience = () => {
@@ -184,27 +180,19 @@ export function StopModal({
                 </span>
               )}
 
-              {canViewSurprise && nextDirectionsUrl ? (
-                <a
-                  href={nextDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#AD3B49] px-3 py-1 font-medium text-[#FBF5E9] transition-colors hover:bg-[#8B2B37]"
-                >
-                  <span>Cómo llegar</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              ) : (
-                <a
-                  href={arriveHereUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#FBF5E9] px-3 py-1 font-medium text-[#AD3B49] ring-1 ring-[#AD3B49]/30 transition-colors hover:bg-[#EAC8C7]/35"
-                >
-                  <span>Cómo llegar aquí</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
+              <a
+                href={arriveHereUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors ${
+                  canViewSurprise
+                    ? 'bg-[#AD3B49] text-[#FBF5E9] hover:bg-[#8B2B37]'
+                    : 'bg-[#FBF5E9] text-[#AD3B49] ring-1 ring-[#AD3B49]/30 hover:bg-[#EAC8C7]/35'
+                }`}
+              >
+                <span>Cómo llegar aquí</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
