@@ -3,23 +3,17 @@ import type { WalkingNavigationTarget } from '../data/mapDestinations';
 
 const DIRECTIONS_BASE = 'https://www.google.com/maps/dir/?';
 
-function formatLatLng({ lat, lng }: { lat: number; lng: number }): string {
-  return `${lat},${lng}`;
-}
-
 /** URL universal de Google Maps: origen = ubicación actual del usuario. */
 export function buildWalkingDirectionsUrl(
   target: WalkingNavigationTarget
 ): string {
   const params = new URLSearchParams();
   params.set('api', '1');
+  params.set('destination', target.destination);
   params.set('travelmode', 'walking');
 
   if (target.destinationPlaceId) {
-    params.set('destination', target.destination);
     params.set('destination_place_id', target.destinationPlaceId);
-  } else {
-    params.set('destination', formatLatLng(target.destinationLatLng));
   }
 
   if (target.waypoints?.length) {

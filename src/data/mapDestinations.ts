@@ -30,34 +30,30 @@ function walkingNav(
   };
 }
 
-/** Punto intermedio en Avenida de la Constitución (hacia la Giralda por las luces). */
-const AVENIDA_CONSTITUCION_WAYPOINT = '37.387052,-5.99234';
-
+/** Cadenas de destino alineadas con los enlaces de Google Maps acordados. */
 export const WALKING_NAV = {
   laCampana: walkingNav(
-    'Confitería La Campana, Calle Sierpes 1-3, 41004 Sevilla, España',
+    'Confiteria La Campana Calle Sierpes 1 Sevilla Espana',
     'laCampana'
   ),
-  chokSagasta: walkingNav(
-    'Chök Gluten Free, Calle Sagasta 20, 41003 Sevilla, España',
-    'chokSagasta',
-    { destinationPlaceId: 'ChIJXUCJsU5tEg0Rntw7sGhovOM' }
-  ),
+  chokSagasta: walkingNav('Chok Sagasta 20 Sevilla', 'chokSagasta', {
+    destinationPlaceId: 'ChIJXUCJsU5tEg0Rntw7sGhovOM',
+  }),
   plazaDelSalvador: walkingNav(
-    'Plaza del Salvador, 41004 Sevilla, España',
+    'Plaza del Salvador Sevilla Espana',
     'plazaDelSalvador'
   ),
   plazaDeSanFrancisco: walkingNav(
-    'Plaza de San Francisco, 41004 Sevilla, España',
+    'Plaza de San Francisco Sevilla Espana',
     'plazaDeSanFrancisco'
   ),
   giraldaPorConstitucion: walkingNav(
-    'Catedral de Sevilla y La Giralda, Plaza Virgen de los Reyes, Sevilla, España',
+    'La Giralda Plaza Virgen de los Reyes Sevilla',
     'giralda',
-    { waypoints: [AVENIDA_CONSTITUCION_WAYPOINT] }
+    { waypoints: ['Avenida de la Constitucion Sevilla'] }
   ),
   puenteDeTriana: walkingNav(
-    'Puente de Isabel II (Puente de Triana), 41010 Sevilla, España',
+    'Puente de Isabel II Sevilla Espana',
     'puenteDeTriana'
   ),
 } as const satisfies Record<string, WalkingNavigationTarget>;
